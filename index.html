@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, user-scalable=no"
+  />
+
+  <title>AR Menu Demo</title>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+  <!-- MindAR (Image Tracking for A-Frame) -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Loading / Instruction Overlay -->
+  <div id="ui-overlay">
+    <p>Scan the table card to view menu</p>
+  </div>
+
+  <!-- Dish Info Overlay -->
+  <div id="dish-info" class="hidden">
+    <h2 id="dish-name"></h2>
+    <p id="dish-price"></p>
+    <button id="close-info">Close</button>
+  </div>
+
+  <!-- AR Scene -->
+  <a-scene
+    mindar-image="imageTargetSrc: targets.mind;"
+    embedded
+    renderer="colorManagement: true; physicallyCorrectLights: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: true"
+  >
+
+    <!-- Image Target Anchor -->
+    <a-entity mindar-image-target="targetIndex: 0" id="carousel-root">
+      <!-- Dish planes will be injected here via app.js -->
+    </a-entity>
+
+    <!-- Camera -->
+    <a-camera
+      position="0 0 0"
+      look-controls="enabled: false"
+    ></a-camera>
+
+  </a-scene>
+
+  <!-- App Logic -->
+  <script src="app.js"></script>
+
+</body>
+</html>
